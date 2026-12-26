@@ -1,0 +1,6 @@
+interface:
+  display_name: "Novel Reviser"
+  short_description: "Apply scoped review fixes without changing story structure"
+  default_prompt: "Use $novel-reviser to repair only route_to=reviser issues with the smallest allowed changes, preserve character flaws and limited self-awareness, and save the revision without inventing structure."
+policy:
+  allow_implicit_invocation: true

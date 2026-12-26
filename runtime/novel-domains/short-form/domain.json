@@ -1,0 +1,25 @@
+{
+  "schema_version": "novel-domain-v1",
+  "domain": "short",
+  "scope": "short_only",
+  "transferable": false,
+  "status": "creation_resources_registered",
+  "learning_pipeline_registered": true,
+  "runtime_ready": {
+    "strategy": "registered_resources_exist",
+    "required_resource_ids": [
+      "skill:short-story-creator",
+      "workflow:short-v1",
+      "prompt:short-story-direction",
+      "prompt:short-story-lead",
+      "prompt:short-full-outline",
+      "prompt:short-chapter-outline",
+      "prompt:short-prose",
+      "prompt:short-anti-ai-review",
+      "knowledge:short-creation-call-map",
+      "index:short-creation-problem",
+      "index:short-creation-evidence",
+      "artifact-contract:short-creation-v1"
+    ]
+  }
+}

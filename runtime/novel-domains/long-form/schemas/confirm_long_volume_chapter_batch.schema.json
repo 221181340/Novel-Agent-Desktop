@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "confirm_long_volume_chapter_batch",
+  "description": "复用章纲用户确认节点；只有用户已在自然语言中明确接受整卷章纲后调用。校验发布清单与文件哈希，按章节绑定确认版本。不会确认正文或写连续性。",
+  "type": "object",
+  "required": [
+    "projectId",
+    "batchId",
+    "manifestSha256",
+    "userConfirmed"
+  ],
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batchId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "manifestSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "userConfirmed": {
+      "type": "boolean"
+    }
+  }
+}

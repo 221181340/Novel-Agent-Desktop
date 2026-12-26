@@ -1,0 +1,7 @@
+# The template validates the byte hashes of index files on different platforms.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.jsonl text eol=lf
+*.json text eol=lf
+

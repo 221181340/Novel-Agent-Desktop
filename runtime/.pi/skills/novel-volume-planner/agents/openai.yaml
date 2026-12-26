@@ -1,0 +1,6 @@
+interface:
+  display_name: "Novel Volume Planner"
+  short_description: "Plan volume events and preserve the selected opening entry"
+  default_prompt: "Use $novel-volume-planner to design the current volume and, for volume one, preserve the approved opening entry through the first three chapter windows."
+policy:
+  allow_implicit_invocation: true

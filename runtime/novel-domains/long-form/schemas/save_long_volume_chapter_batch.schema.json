@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "save_long_volume_chapter_batch",
+  "description": "保存已准备整卷任务的一个完整分段，直接六项章纲和 typed planned sidecar，不转换旧章纲。所有分段到齐后校验事件引用、伏笔时间窗及来源哈希并发布整卷清单；部分任务不能确认，发布仍等待原用户确认节点。",
+  "type": "object",
+  "required": [
+    "projectId",
+    "taskId",
+    "chunkIndex",
+    "chapters",
+    "foreshadowPlan"
+  ],
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^[a-f0-9-]{36}$"
+    },
+    "chunkIndex": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "chapter",
+          "version",
+          "content",
+          "sidecar"
+        ],
+        "properties": {
+          "chapter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sidecar": {
+            "type": "object",
+            "required": [
+              "schemaVersion",
+              "status",
+              "chapter",
+              "entryConditions",
+              "expectedExitState",
+              "eventIds",
+              "dependsOn",
+              "foreshadowActions",
+              "revealPermissions",
+              "carryForward"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "type": "string",
+                "const": "long-chapter-plan-sidecar-v2"
+              },
+              "status": {
+                "type": "string",
+                "const": "planned"
+              },
+              "chapter": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "entryConditions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "factId",
+                    "value"
+                  ],
+                  "properties": {
+                    "factId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "expectedExitState": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "eventIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "dependsOn": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "foreshadowActions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "action",
+                    "stateBasis"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "action": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "plant"
+                        },
+                        {
+                          "type": "string",
+                          "const": "advance"
+                        },
+                        {
+                          "type": "string",
+                          "const": "payoff"
+                        }
+                      ]
+                    },
+                    "stateBasis": {
+                      "type": "string",
+                      "const": "planned"
+                    }
+                  }
+                }
+              },
+              "revealPermissions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "audience",
+                    "level"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "audience": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "level": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "setup"
+                        },
+                        {
+                          "type": "string",
+                          "const": "truth"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "carryForward": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "foreshadowPlan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "stateBasis",
+          "visibleSetup",
+          "authorTruth",
+          "credibility",
+          "audienceBoundary",
+          "plannedPlant",
+          "plannedAdvances",
+          "notBeforeReveal",
+          "plannedPayoff",
+          "payoffWindow",
+          "currentActualStatus",
+          "dependsOn"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stateBasis": {
+            "type": "string",
+            "const": "planned"
+          },
+          "visibleSetup": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authorTruth": {
+            "type": "string",
+            "minLength": 1
+          },
+          "credibility": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audienceBoundary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plannedPlant": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "plannedAdvances": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "uniqueItems": true
+          },
+          "notBeforeReveal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "plannedPayoff": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "payoffWindow": {
+            "type": "object",
+            "required": [
+              "volume",
+              "chapters"
+            ],
+            "properties": {
+              "volume": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "chapters": {
+                "type": "array",
+                "additionalItems": false,
+                "items": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                ],
+                "minItems": 2
+              }
+            }
+          },
+          "currentActualStatus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "not_established"
+              },
+              {
+                "type": "string",
+                "const": "planted"
+              },
+              {
+                "type": "string",
+                "const": "active"
+              },
+              {
+                "type": "string",
+                "const": "advanced"
+              },
+              {
+                "type": "string",
+                "const": "resolved"
+              },
+              {
+                "type": "string",
+                "const": "cancelled"
+              }
+            ]
+          },
+          "dependsOn": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  }
+}

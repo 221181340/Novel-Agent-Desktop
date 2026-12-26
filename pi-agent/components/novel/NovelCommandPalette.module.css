@@ -1,0 +1,10 @@
+.command { min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: 16px; }
+.command [cmdk-input] { width: 100%; min-height: 46px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--bg); font-size: 15px; }
+.command [cmdk-list] { max-height: min(65vh,540px); overflow: auto; overscroll-behavior: contain; }
+.command [cmdk-group-heading] { padding: 12px 10px 6px; font-size: 12px; color: var(--text-muted); }
+.command [cmdk-item] { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; margin: 3px 0; padding: 8px 12px; border-radius: 6px; font-size: 14px; cursor: pointer; overflow-wrap: anywhere; }
+.command [cmdk-item][data-selected=true] { background: var(--bg-selected); color: var(--text-strong); }
+.command [cmdk-item] span { flex-shrink: 0; color: var(--text-muted); font-size: 12px; }
+.command [cmdk-empty] { padding: 24px 12px; color: var(--text-muted); font-size: 14px; }
+.hint { margin: 8px 2px; color: var(--text-muted); font-size: 12px; line-height: 1.7; }
+.error { padding: 10px; color: var(--danger); background: var(--danger-bg); font-size: 13px; }

@@ -1,0 +1,21 @@
+{
+  "schema_version": "short-quality-policy-v2",
+  "phase": 2,
+  "planning_contract": "short-planning-v2",
+  "planning_receipt": "short-evidence-receipt-v3",
+  "prose_receipt": "short-evidence-receipt-v2",
+  "active_index_required": true,
+  "planning_learning": {
+    "default": "enabled",
+    "override": "per-call learning=enabled|disabled"
+  },
+  "prose_learning": {
+    "default": "enabled",
+    "override": "per-call learning=enabled|disabled",
+    "independent_from_planning": true
+  },
+  "eligibility": "source-supported and function-supported only",
+  "historical_artifacts": "readable and preserved; regenerate changed plans into a new version",
+  "writer_policy": "novel-domains/short-form/prompts/writer-policy-short-v3.md",
+  "context_projection": "short-prose-context-v2.9"
+}

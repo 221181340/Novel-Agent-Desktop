@@ -1,0 +1,6 @@
+interface:
+  display_name: "Short Story Learner"
+  short_description: "逐本重读原文，区分结构完成、来源支持与创作使用资格"
+  default_prompt: "Use $short-story-learner under short-learning-quality-v2 and its unified expression supplement. Reread sources, preserve exact bounded quotations and paragraph breaks separately from analysis, keep numbered history, and report source/function support separately from completion."
+policy:
+  allow_implicit_invocation: true

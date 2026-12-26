@@ -1,0 +1,6 @@
+interface:
+  display_name: "小说剧情创新"
+  short_description: "直接构思并展示五个完整方向，不检查、评分或淘汰"
+  default_prompt: "Use $novel-story-innovation to read the complete confirmed Creation Brief and original user text, directly create and save five complete directions, display all five without checking, scoring or elimination, then wait for selection and Premise confirmation. Model reasoning leads; learning is optional and web research remains available."
+policy:
+  allow_implicit_invocation: true

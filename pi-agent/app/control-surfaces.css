@@ -1,0 +1,166 @@
+/* One control surface across modules, including menus rendered in the top layer. */
+:root,
+html.dark {
+  --focus-ring: color-mix(in srgb, var(--text-muted) 45%, transparent);
+  --control-hover-overlay: color-mix(in srgb, var(--text-strong) 10%, transparent);
+  --control-active-overlay: color-mix(in srgb, var(--text-strong) 18%, transparent);
+}
+
+/* Shared feedback also covers CSS-module buttons that only define a resting
+   surface. An inset tint preserves primary, danger and selected backgrounds. */
+:where(button, [role="button"], [role="tab"], [role="menuitem"], summary,
+  input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, [aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  :root body :where(button, [role="button"], [role="tab"], [role="menuitem"], summary,
+    input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, [aria-disabled="true"]):hover {
+    box-shadow: inset 0 0 0 100vmax var(--control-hover-overlay);
+  }
+}
+
+:root body :where(button, [role="button"], [role="tab"], [role="menuitem"], summary,
+  input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, [aria-disabled="true"]):active {
+  box-shadow: inset 0 0 0 100vmax var(--control-active-overlay);
+}
+
+:root body :where(button, [role="button"], [role="tab"], [role="menuitem"], summary,
+  input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled, [aria-disabled="true"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+:where(button, [role="button"], [role="tab"], [role="menuitem"],
+  input[type="button"], input[type="submit"], input[type="reset"]):is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+
+/* Text entry uses a quiet border, without an outer ring inside search wrappers. */
+:root body :is(input, textarea, select):is(:focus, :focus-visible) {
+  outline: none;
+  outline-offset: 0;
+  box-shadow: none;
+  border-color: var(--text-dim);
+}
+
+:root body :is(label, div):has(> :is(input, textarea, select)):focus-within {
+  outline: none;
+  box-shadow: none;
+  border-color: var(--border);
+}
+
+:root body .composer-shell[data-focused="true"]::after {
+  opacity: 0;
+}
+
+/* Electron's customizable select keeps native form semantics, keyboard input,
+   disabled choices, optgroups and React change events while styling the menu. */
+@supports (appearance: base-select) {
+  :root body select:not([multiple]):not([size]),
+  :root body select[size="1"] {
+    appearance: base-select;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  :root body select::picker(select) {
+    appearance: base-select;
+    min-inline-size: anchor-size(self-inline);
+    max-inline-size: min(560px, calc(100vw - 24px));
+    max-block-size: min(360px, 60dvh);
+    margin-block: 6px;
+    padding: 5px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--material-popover);
+    color: var(--text);
+    box-shadow: var(--shadow-popover);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 140ms ease, transform 140ms var(--ease-smooth-out),
+      display 140ms allow-discrete, overlay 140ms allow-discrete;
+  }
+
+  :root body select:open::picker(select) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    :root body select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  :root body select::picker-icon {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    color: var(--text-dim);
+    font-size: 11px;
+    transition: rotate 140ms ease;
+  }
+
+  :root body select:open::picker-icon { rotate: 180deg; }
+  :root body select:disabled { cursor: not-allowed; }
+
+  :root body select option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-block-size: 34px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  :root body select option:is(:hover, :focus-visible) {
+    outline: none;
+    background: var(--bg-hover);
+    color: var(--text-strong);
+  }
+
+  :root body select option:checked {
+    background: var(--bg-selected);
+    color: var(--text-strong);
+  }
+
+  :root body select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--accent);
+  }
+
+  :root body select option:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+
+  :root body select optgroup {
+    padding-block: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root body select,
+    :root body select::picker(select),
+    :root body select::picker-icon { transition: none; }
+  }
+}

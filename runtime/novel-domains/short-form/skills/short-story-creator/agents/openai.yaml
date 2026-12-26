@@ -1,0 +1,6 @@
+interface:
+  display_name: "短篇小说创作"
+  short_description: "依据当前人物与故事推进，按需使用可追溯学习证据"
+  default_prompt: "Use $short-story-creator with short-planning-v2 and the single prompts/writer-policy-short-v3.md expression policy shared by short creation, continuation and imitation. Preserve confirmed facts, relevant approved source excerpts and version-bound saves. Honor explicit finite-test stage delegation without claiming human literary acceptance."
+policy:
+  allow_implicit_invocation: true

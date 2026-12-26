@@ -1,0 +1,20 @@
+{
+  "schema_version": "short-evidence-index-v2",
+  "version": "db3e0e6504284c001d583a707abb0542c5d602eca20dc5106c18538463914a54",
+  "domain": "short",
+  "scope": "short_only",
+  "files": {
+    "pointer": {
+      "path": "index-versions/db3e0e6504284c001d583a707abb0542c5d602eca20dc5106c18538463914a54/SHORT-CREATION-PROBLEM-INDEX.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence": {
+      "path": "index-versions/db3e0e6504284c001d583a707abb0542c5d602eca20dc5106c18538463914a54/SHORT-CREATION-EVIDENCE-INDEX.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "eligibility": {
+      "path": "index-versions/db3e0e6504284c001d583a707abb0542c5d602eca20dc5106c18538463914a54/eligibility.json",
+      "sha256": "8b32b67f8b88453c0076bb75f1225bdd4bf6047629514524c023b459f33e95f8"
+    }
+  }
+}

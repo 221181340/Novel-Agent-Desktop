@@ -1,0 +1,6 @@
+interface:
+  display_name: "Novel Editor"
+  short_description: "Diagnose reader-experience failures and route them by cause"
+  default_prompt: "Use $novel-editor. For this review, independently rerun the Story Brief resolver and actually read its selected Character Prose Profiles file, the selected draft, confirmed outline, and current state; Prose-stage reads in the same session do not count. Then distinguish structural missing from prose performance failure and healthy variation, always run the ANTI-AI / voice-specificity audit, and save a scoped Review Contract without rewriting the chapter."
+policy:
+  allow_implicit_invocation: true

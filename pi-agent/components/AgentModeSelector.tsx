@@ -1,0 +1,92 @@
+"use client";
+
+import React, { useState } from "react";
+import type { AgentMode } from "@/lib/approval-policy";
+import { AppPopover } from "./ui/AppTooltip";
+
+const MODES: { id: AgentMode; label: string; desc: string }[] = [
+  { id: "plan", label: "Plan", desc: "只读探索，先出计划" },
+  { id: "ask", label: "Ask", desc: "写/跑前确认" },
+  { id: "full", label: "Full", desc: "不逐条确认" },
+];
+
+interface Props {
+  mode: AgentMode;
+  disabled?: boolean;
+  onChange: (mode: AgentMode) => void;
+}
+
+export function AgentModeSelector({ mode, disabled, onChange }: Props) {
+  const [open, setOpen] = useState(false);
+
+  const current = MODES.find((m) => m.id === mode) ?? MODES[1];
+
+  return (
+    <AppPopover
+      open={open}
+      onOpenChange={setOpen}
+      side="top"
+      align="start"
+      label={`Agent 模式：${current.label}`}
+      contentClassName="agent-mode-popover"
+      contentStyle={{ padding: 0, minWidth: 180, overflow: "hidden" }}
+      content={MODES.map((m) => {
+        const isActive = m.id === mode;
+        return (
+          <button
+            key={m.id}
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              if (!isActive) onChange(m.id);
+            }}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 2,
+              width: "100%",
+              padding: "8px 12px",
+              background: isActive ? "var(--bg-selected)" : "none",
+              border: "none",
+              color: isActive ? "var(--text)" : "var(--text-muted)",
+              cursor: "pointer",
+              fontSize: 12,
+              textAlign: "left",
+            }}
+            className={isActive ? "" : "hover:bg-[var(--bg-hover)]"}
+          >
+            <span style={{ fontWeight: isActive ? 600 : 400 }}>{m.label}</span>
+            <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{m.desc}</span>
+          </button>
+        );
+      })}
+    >
+      <button
+        type="button"
+        disabled={disabled}
+        aria-label={`切换 Agent 模式，当前为：${current.label}`}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: 32,
+          padding: 0,
+          height: "var(--control-height)",
+          background: open ? "var(--bg-hover)" : "none",
+          border: "none",
+          borderRadius: "var(--radius-control)",
+          color: "var(--text-muted)",
+          cursor: disabled ? "not-allowed" : "pointer",
+          opacity: disabled ? 0.5 : 1,
+        }}
+        className={disabled ? "" : "hover:bg-[var(--bg-hover)] hover:text-[var(--text)]"}
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 3 19 6v5c0 4.6-2.9 8-7 10-4.1-2-7-5.4-7-10V6l7-3Z" />
+          <path d="m9.5 12 1.7 1.7 3.5-3.7" />
+        </svg>
+      </button>
+    </AppPopover>
+  );
+}

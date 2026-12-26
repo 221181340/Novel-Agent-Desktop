@@ -1,0 +1,6 @@
+interface:
+  display_name: "小说故事导演"
+  short_description: "从确认故事扩展长篇发动机，并建立来源清晰的简洁人物行为设定"
+  default_prompt: "Use $novel-story-director to preserve rich user personality descriptions verbatim, consult the trait lexicon only when personality information is insufficient, retain the lexicon as an optional source of traits while allowing suitable model-selected traits outside it, distinguish user/library/model/mixed sources, write concise behavior settings, build the long-form story engine, save the Story Brief, and return control to the outer creation flow."
+policy:
+  allow_implicit_invocation: true

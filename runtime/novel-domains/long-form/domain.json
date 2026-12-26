@@ -1,0 +1,15 @@
+{
+  "schema_version": "novel-domain-v1",
+  "domain": "long",
+  "scope": "long_only",
+  "transferable": false,
+  "status": "creation_resources_registered",
+  "runtime_ready": {
+    "strategy": "registered_resources_exist",
+    "required_resource_ids": [
+      "knowledge:long-adapted-craft",
+      "prompt:long-writer-v2",
+      "prompt:long-chapter-outline-v2"
+    ]
+  }
+}

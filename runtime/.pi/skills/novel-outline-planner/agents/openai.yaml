@@ -1,0 +1,6 @@
+interface:
+  display_name: "小说全书大纲"
+  short_description: "比较开篇切口并筛选各阶段新剧情，生成完整内部与投稿大纲"
+  default_prompt: "使用 $novel-outline-planner；进入本阶段后重新运行 Story Brief 解析器并实际读取其选中的 Story Brief、Character Prose Profiles 和开篇戏剧合同，同一会话中 Story Director 的旧上下文不能替代本次读取；再比较同一开篇事件的不同时间切口，为各阶段筛选可转述剧情，完成并保存全书大纲。"
+policy:
+  allow_implicit_invocation: true

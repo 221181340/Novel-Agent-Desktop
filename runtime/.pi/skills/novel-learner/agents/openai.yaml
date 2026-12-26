@@ -1,0 +1,7 @@
+interface:
+  display_name: "小说连续语义学习"
+  short_description: "顺序全文学习、重点章精拆、五书规则与写作索引"
+  default_prompt: "使用 $novel-learner 从断点继续完整顺读小说，保留重点章证据，并按层级分类编译可追溯的五书规则。"
+
+policy:
+  allow_implicit_invocation: true

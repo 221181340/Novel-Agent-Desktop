@@ -1,0 +1,435 @@
+{
+  "schema_version": "novel-resource-registry-v1",
+  "long_form_version": "Long-form V1",
+  "default_domain": "long",
+  "domains": {
+    "long": {
+      "root_policy": "legacy_paths_preserved",
+      "description": "All pre-existing novel creation and learning resources belong to Long-form V1."
+    },
+    "short": {
+      "root": "novel-domains/short-form",
+      "scope": "short_only",
+      "transferable": false,
+      "status": "creation_resources_registered"
+    },
+    "shared": {
+      "root": "novel-domains/shared",
+      "status": "empty",
+      "promotion_policy": "cross_domain_review_only"
+    }
+  },
+  "resources": [
+    {
+      "id": "tool:novel-workflow-helpers",
+      "type": "tool",
+      "domain": "long",
+      "paths": [
+        ".pi/extensions/novel-runtime-router.ts",
+        ".pi/scripts/novel-workflow-helpers.mjs",
+        ".pi/scripts/resolve-story-brief.mjs",
+        ".pi/skills/novel-story-innovation/scripts/sample-innovation-inputs.mjs",
+        ".pi/skills/novel-outline-planner/scripts/sample-stage-innovation.mjs",
+        ".pi/skills/novel-volume-planner/scripts/sample-volume-innovation.mjs"
+      ]
+    },
+    {
+      "id": "tool:novel-prose",
+      "type": "tool",
+      "domain": "shared",
+      "version": "1.5.0",
+      "paths": [
+        ".pi/extensions/novel-prose.ts",
+        ".pi/scripts/novel-prose-runtime.mjs",
+        ".pi/scripts/novel-prose-profile.mjs",
+        ".pi/scripts/novel-prose-revision.mjs",
+        ".pi/scripts/novel-prose-publication.mjs",
+        ".pi/scripts/novel-prose-batch.mjs",
+        ".pi/scripts/novel-prose-artifacts.mjs",
+        ".pi/scripts/novel-long-prose-evidence.mjs",
+        ".pi/scripts/novel-prose-cost.mjs",
+        ".pi/scripts/novel-task-model-lock.mjs"
+      ]
+    },
+    {
+      "id": "workflow:long-v1",
+      "type": "workflow",
+      "domain": "long",
+      "paths": [
+        "CREATION-WORKFLOW.md"
+      ]
+    },
+    {
+      "id": "skill:novel-story-innovation",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-story-innovation/**"
+      ]
+    },
+    {
+      "id": "skill:novel-story-director",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-story-director/**"
+      ]
+    },
+    {
+      "id": "skill:novel-outline-planner",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-outline-planner/**"
+      ]
+    },
+    {
+      "id": "skill:novel-volume-planner",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-volume-planner/**"
+      ]
+    },
+    {
+      "id": "skill:novel-chapter-planner",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-chapter-planner/**"
+      ]
+    },
+    {
+      "id": "skill:novel-prose-writer",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-prose-writer/**"
+      ]
+    },
+    {
+      "id": "skill:novel-editor",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-editor/**"
+      ]
+    },
+    {
+      "id": "skill:novel-reviser",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-reviser/**"
+      ]
+    },
+    {
+      "id": "skill:novel-continuity-manager",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-continuity-manager/**"
+      ]
+    },
+    {
+      "id": "skill:novel-learner",
+      "type": "skill",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-learner/**"
+      ]
+    },
+    {
+      "id": "knowledge:long-fixed-core",
+      "type": "knowledge",
+      "domain": "long",
+      "paths": [
+        "chapter-outline-core.md",
+        "chapter-hook-core.md",
+        "opening-three-chapters.md",
+        "prose-generative-core.md",
+        "opening-prose-generative.md",
+        "prose-writing-core.md",
+        "opening-prose-writing.md"
+      ]
+    },
+    {
+      "id": "knowledge:long-skill-references",
+      "type": "knowledge",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-*/references/**"
+      ]
+    },
+    {
+      "id": "knowledge:long-learned",
+      "type": "knowledge",
+      "domain": "long",
+      "paths": [
+        "novel-knowledge/**"
+      ]
+    },
+    {
+      "id": "knowledge:long-adapted-craft",
+      "type": "knowledge",
+      "domain": "long",
+      "origin_domain": "short",
+      "scope": "long_only",
+      "paths": [
+        "novel-domains/long-form/learning/active-learning-index.json",
+        "novel-domains/long-form/learning/releases/**"
+      ]
+    },
+    {
+      "id": "prompt:long-writer-v2",
+      "type": "prompt",
+      "domain": "long",
+      "paths": [
+        "novel-domains/long-form/prompts/writer-policy-long-v2.md"
+      ]
+    },
+    {
+      "id": "prompt:long-chapter-outline-v2",
+      "type": "prompt",
+      "domain": "long",
+      "paths": [
+        "novel-domains/long-form/prompts/chapter-outline-long-v2.md"
+      ]
+    },
+    {
+      "id": "prompt:long-skill-defaults",
+      "type": "prompt",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-*/agents/openai.yaml"
+      ]
+    },
+    {
+      "id": "prompt:long-learning",
+      "type": "prompt",
+      "domain": "long",
+      "paths": [
+        ".pi/skills/novel-learner/scripts/prompts.mjs",
+        ".pi/skills/novel-learner/scripts/prompts/**"
+      ]
+    },
+    {
+      "id": "artifact-contract:long-v1",
+      "type": "artifact_contract",
+      "domain": "long",
+      "paths": [
+        ".pi/extensions/novel-project.ts",
+        ".pi/scripts/resolve-story-brief.mjs",
+        ".pi/scripts/character-profile-contract.mjs"
+      ]
+    },
+    {
+      "id": "skill:short-story-learner",
+      "type": "skill",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/skills/short-story-learner/**"
+      ]
+    },
+    {
+      "id": "skill:short-story-creator",
+      "type": "skill",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase2",
+      "paths": [
+        "novel-domains/short-form/skills/short-story-creator/SKILL.md",
+        "novel-domains/short-form/skills/short-story-creator/scripts/retrieve-evidence.mjs"
+      ]
+    },
+    {
+      "id": "learning-protocol:short-story-v1",
+      "type": "learning_protocol",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/learning/SHORT-LEARNING-PROTOCOL.md",
+        "novel-domains/short-form/learning/FOCUSED-INCREMENTAL-PROTOCOL.md",
+        "novel-domains/short-form/learning/FINAL-COMPLETION-PROTOCOL.md"
+      ]
+    },
+    {
+      "id": "artifact-contract:short-story-case-v1",
+      "type": "artifact_contract",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "1.0.0",
+      "paths": [
+        "novel-domains/short-form/learning/corpus-manifest.jsonl",
+        "novel-domains/short-form/learning/cases/**",
+        "novel-domains/short-form/learning/focused-incremental/studies/**",
+        "novel-domains/short-form/learning/final-completion/studies/**"
+      ]
+    },
+    {
+      "id": "artifact-contract:short-creation-v1",
+      "type": "artifact_contract",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase2",
+      "paths": [
+        ".pi/extensions/novel-project.ts",
+        ".pi/scripts/short-planning-contract.mjs",
+        ".pi/scripts/short-prose-context.mjs",
+        "novel-domains/short-form/learning/scripts/creation-evidence-store.mjs"
+      ]
+    },
+    {
+      "id": "workflow:short-v1",
+      "type": "workflow",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/workflows/SHORT-CREATION-WORKFLOW.md"
+      ]
+    },
+    {
+      "id": "prompt:short-story-direction",
+      "type": "prompt",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/prompts/story-direction.md"
+      ]
+    },
+    {
+      "id": "prompt:short-story-lead",
+      "type": "prompt",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/prompts/story-lead.md"
+      ]
+    },
+    {
+      "id": "prompt:short-full-outline",
+      "type": "prompt",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/prompts/full-outline.md"
+      ]
+    },
+    {
+      "id": "prompt:short-chapter-outline",
+      "type": "prompt",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/prompts/chapter-outline.md"
+      ]
+    },
+    {
+      "id": "prompt:short-prose",
+      "type": "prompt",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.6.0-canonical-writer",
+      "paths": [
+        "novel-domains/short-form/prompts/prose.md",
+        "novel-domains/short-form/prompts/writer-policy-short-v3.md"
+      ]
+    },
+    {
+      "id": "prompt:short-anti-ai-review",
+      "type": "prompt",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase2",
+      "paths": [
+        "novel-domains/short-form/prompts/anti-ai-review.md"
+      ]
+    },
+    {
+      "id": "knowledge:short-creation-call-map",
+      "type": "knowledge",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/learning/SHORT-CREATION-CALL-MAP.md"
+      ]
+    },
+    {
+      "id": "index:short-creation-problem",
+      "type": "index",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/learning/active-evidence-index.json",
+        "novel-domains/short-form/learning/short-quality-policy.json"
+      ]
+    },
+    {
+      "id": "index:short-creation-evidence",
+      "type": "index",
+      "domain": "short",
+      "scope": "short_only",
+      "transferable": false,
+      "version": "2.0.0-phase1",
+      "paths": [
+        "novel-domains/short-form/learning/active-evidence-index.json",
+        "novel-domains/short-form/learning/short-quality-policy.json"
+      ]
+    },
+    {
+      "id": "prompt:long-planning-v2",
+      "type": "prompt",
+      "domain": "long",
+      "paths": [
+        "novel-domains/long-form/prompts/planning-policy-long-v2.md"
+      ]
+    },
+    {
+      "id": "tool:long-fusion-runtime",
+      "type": "tool",
+      "domain": "long",
+      "paths": [
+        ".pi/extensions/novel-runtime-router.ts",
+        ".pi/scripts/long-stage-learning.mjs",
+        ".pi/scripts/long-craft-retriever.mjs",
+        ".pi/scripts/long-chapter-plan-contract.mjs",
+        ".pi/scripts/long-volume-planning-task.mjs",
+        ".pi/scripts/long-plan-dependencies.mjs",
+        "novel-domains/long-form/schemas/prepare_long_volume_chapter_batch.schema.json",
+        "novel-domains/long-form/schemas/save_long_volume_chapter_batch.schema.json",
+        "novel-domains/long-form/schemas/confirm_long_volume_chapter_batch.schema.json",
+        ".pi/scripts/long-prose-context.mjs",
+        ".pi/scripts/long-confirmed-facts.mjs",
+        ".pi/scripts/long-continuity-reconciliation.mjs",
+        ".pi/scripts/long-continuity-persistence.mjs",
+        ".pi/scripts/novel-checkpoint-workflow.mjs",
+        ".pi/scripts/long-fusion-skill-policy.mjs",
+        ".pi/scripts/novel-task-model-lock.mjs"
+      ]
+    }
+  ]
+}

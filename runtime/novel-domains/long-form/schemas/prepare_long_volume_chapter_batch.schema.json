@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "prepare_long_volume_chapter_batch",
+  "description": "规划前本地重读确认的 Creation Brief、resolver 选中的 Story Brief、当前已确认卷纲/不分卷全书大纲及实际 Continuity，绑定哈希与 cutoff，按输出容量预估安排完整章节分段；不调用模型。确认规划来源须含 章节范围：start—end。恢复传 taskId，返回已保存分段，不能重新生成已完成部分。",
+  "type": "object",
+  "required": [
+    "projectId",
+    "volume",
+    "chapterStart",
+    "chapterEnd",
+    "planPath"
+  ],
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^[a-f0-9-]{36}$"
+    },
+    "volume": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "chapterStart": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "chapterEnd": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "planPath": {
+      "type": "string",
+      "minLength": 1
+    },
+    "specifiedStoryBrief": {
+      "type": "string",
+      "minLength": 1
+    },
+    "patchChapters": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "outputTokenLimit": {
+      "type": "integer",
+      "minimum": 2048
+    },
+    "estimatedChapterCharacters": {
+      "type": "integer",
+      "minimum": 600
+    }
+  }
+}

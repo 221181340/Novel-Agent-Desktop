@@ -1,0 +1,6 @@
+interface:
+  display_name: "Novel Chapter Planner"
+  short_description: "Complete every outline in the authorized batch before prose"
+  default_prompt: "Use $novel-chapter-planner. Rerun the Story Brief resolver in chapter mode, read the selected character facts plus current planning and continuity inputs, then complete and save every chapter outline in the authorized batch. Use six fields for short-craft-v1 and the existing format for legacy. Present the whole batch and wait for prose-start confirmation. Treat Profile voice semantics as out of scope: do not inspect, require, copy, or output them, and do not draft prose."
+policy:
+  allow_implicit_invocation: true

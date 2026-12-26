@@ -1,0 +1,68 @@
+.dialogHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--border); }
+.dialogHeader h2 { margin: 0; font-size: 18px; color: var(--text-strong); }
+.dialogHeader p, .hint { margin-top: 6px; font-size: 12px; line-height: 1.7; color: var(--text-muted); }
+.dialogHeader > button { width: 36px; height: 36px; flex-shrink: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-panel); color: var(--text); }
+.dialogFooter { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 16px 24px; border-top: 1px solid var(--border); }
+.dialogFooter button, .toolbar button, .form button, .item button, .tabs button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-elevated); color: var(--text); font-size: 13px; cursor: pointer; }
+.dialogFooter button:hover:where(:not(:disabled, [aria-disabled=true])), .toolbar button:hover:where(:not(:disabled, [aria-disabled=true])), .form button:hover:where(:not(:disabled, [aria-disabled=true])), .item button:hover:where(:not(:disabled, [aria-disabled=true])), .tabs button:hover:where(:not(:disabled, [aria-disabled=true])), .dialogHeader > button:hover:where(:not(:disabled, [aria-disabled=true])), .selectionTools button:hover:where(:not(:disabled, [aria-disabled=true])) { background: var(--bg-hover); }
+.primary { background: var(--accent) !important; color: var(--accent-contrast) !important; border-color: var(--accent) !important; }
+.form { display: grid; align-content: start; gap: 14px; font-size: 13px; }
+.form label { display: grid; gap: 6px; }
+.form :is(input:not([type=checkbox]), select, textarea) { width: 100%; min-width: 0; min-height: 38px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); padding: 8px 10px; font: inherit; }
+.form input[type=range] { padding: 0; accent-color: var(--accent); }
+.form .check { display: flex; align-items: flex-start; gap: 8px; line-height: 1.7; }
+.check input { margin-top: 5px; }
+.toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 0; font-size: 13px; }
+.toolbar > span { margin-right: auto; color: var(--text-muted); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 1px solid var(--border); }
+.tabs button[aria-selected=true], .toolbar button[aria-pressed=true] { background: var(--bg-selected); border-color: var(--accent); color: var(--text-strong); }
+.body { padding: 20px 24px; min-height: 0; overflow: auto; }
+.item { padding: 14px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: var(--bg); overflow-wrap: anywhere; }
+.item h3 { font-size: 15px; color: var(--text-strong); margin: 0 0 8px; }
+.item p { white-space: pre-wrap; line-height: 1.8; font-size: 13px; }
+.item blockquote { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--text-muted); font-size: 13px; line-height: 1.8; white-space: pre-wrap; }
+.itemActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.error { color: var(--danger); background: var(--danger-bg); padding: 12px 16px; border: 1px solid var(--danger-border); border-radius: 6px; font-size: 13px; line-height: 1.7; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.reference { max-height: 65vh; overflow: auto; white-space: pre-wrap; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-family: var(--font-reading); font-size: 18px; line-height: 1.85; overflow-wrap: anywhere; }
+.selectionTools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-panel); font-size: 12px; }
+.selectionTools button { min-height: 32px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-elevated); color: var(--text); cursor: pointer; }
+.chip { display: inline-block; padding: 2px 6px; font-size: 12px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-muted); }
+.board { height: min(58vh,520px); min-height: 280px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-panel); }
+.studio { min-width: 0; max-width: 100%; }
+.studioMenu { font-size: 12px; margin-bottom: 8px; }
+.studioMenu > summary { min-height: 32px; display: list-item; cursor: pointer; color: var(--text-muted); padding: 6px 0; }
+.libraryControls { position: relative; z-index: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; font-size: 12px; pointer-events: auto; }
+.libraryControls > label { display: inline-flex; min-height: 34px; align-items: center; gap: 6px; color: var(--text-muted); }
+.libraryControls button, .libraryControls select, .libraryControls input { min-height: 34px; max-width: 100%; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
+.libraryControls button, .libraryControls select { cursor: pointer; }
+.libraryControls button:hover:where(:not(:disabled, [aria-disabled=true])), .libraryControls select:hover:where(:not(:disabled, [aria-disabled=true])) { border-color: color-mix(in srgb, var(--accent) 48%, var(--border)); background: var(--bg-hover); color: var(--text-strong); }
+.libraryControls button:focus-visible, .libraryControls select:focus-visible, .libraryControls input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.libraryControls button[aria-pressed=true] { border-color: var(--accent); background: var(--bg-selected); color: var(--text-strong); }
+.libraryControls form { display: flex; gap: 6px; flex-wrap: wrap; }
+.documentContent { min-width: 0; }
+.documentSplit { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(260px,1fr); align-items: start; gap: 16px; }
+.pinned { position: sticky; top: 8px; min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-panel); }
+.pinned strong { font-size: 14px; }
+.marginNotes { padding: 12px; border-top: 1px solid var(--border); margin-top: 16px; font-size: 13px; }
+.marginNotes summary { cursor: pointer; min-height: 36px; }
+.board { overflow: auto; }
+.boardPlane { position: relative; }
+.boardEdges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.boardEdges line { stroke: var(--text-muted); stroke-width: 1.5; }
+.boardEdges text { fill: var(--text); font-size: 12px; paint-order: stroke; stroke: var(--bg-panel); stroke-width: 4px; }
+.boardNode { position: absolute; display: grid; gap: 4px; width: 180px; min-height: 64px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); padding: 10px; text-align: left; cursor: pointer; }
+.boardNode[aria-pressed=true] { border-color: var(--accent); outline: 2px solid var(--accent); }
+.boardNode small { font-size: 12px; color: var(--text-muted); }
+.boardNode strong { font-size: 14px; overflow-wrap: anywhere; }
+.cardOrder, .timeline { padding: 0; list-style: none; max-height: 45vh; overflow: auto; }
+.removed { background: var(--danger-bg); color: var(--text-strong); text-decoration: underline wavy var(--danger); }
+.added { background: var(--bg-selected); color: var(--text-strong); text-decoration: underline var(--accent); }
+.toolbar input { width: 90px; min-height: 36px; background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+@container (max-width: 850px) { .documentSplit { grid-template-columns: minmax(0,1fr); }.pinned { position: static; } }
+@media(max-width:850px){.documentSplit { grid-template-columns: minmax(0,1fr); }.pinned { position: static; }}
+@media(max-width:700px){.split { grid-template-columns: minmax(0,1fr); }.dialogHeader,.body,.dialogFooter { padding: 16px; }.reference { max-height: 40vh; }}
+
+.documentContent { position: relative; }
+.annotationMarker { position: absolute; right: 2px; min-width: 28px; min-height: 28px; border: 1px solid var(--accent); background: var(--bg-selected); color: var(--text-strong); border-radius: 50%; font-size: 12px; z-index: 1; cursor: pointer; }
+.annotationMarker[aria-pressed=true], .item[data-active=true] { outline: 2px solid var(--accent); outline-offset: 2px; }
