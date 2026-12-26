@@ -2,6 +2,14 @@
 
 中文长短篇小说创作桌面工作台，基于 [Pi Agent Desktop](https://github.com/Chasen-Liao/pi-agent-desktop) 开发。作者可以在本机管理小说项目，从一个故事想法写到分章正文，再根据审稿意见修订。
 
+## 下载安装
+
+**[下载 Windows 64 位安装包（v0.8.4，约 171 MiB）](https://github.com/221181340/Novel-Agent-Desktop/releases/download/v0.8.4/Novel-Agent-Desktop-Setup-0.8.4.exe)**　·　[发行说明和 SHA-256 校验方法](https://github.com/221181340/Novel-Agent-Desktop/releases/tag/v0.8.4)
+
+适用于 Windows 10 和 11 的 x64 电脑。安装包未签名，Windows 可能提示“未知发布者”。请先按发行说明核对文件，确认一致后双击安装，无需另装 Node.js 或 Git。
+
+首次使用时，在模型设置中登录自己的服务账号或填写自己的 API 密钥，确认计费方式后再开始写作。反馈邮箱默认留空，按需填写。
+
 ## 可以做什么
 
 - **长篇创作**　整理人物、全书大纲、分卷规划和章纲，跟踪已发生的事件和未收回的伏笔。
@@ -10,7 +18,7 @@
 
 开源版从空书架和空学习索引开始。依赖个人案例库的示范、检索和训练结果需要使用者自行准备。审稿功能提供写作参考，不能代替平台审核。
 
-## 在 Windows 上运行
+## 在 Windows 上从源码构建
 
 推荐 Windows 10 或 11、64 位 Node.js 24、npm 11 和 Git。下载仓库完整源码并解压，或克隆整个仓库。保留 `pi-agent` 和 `runtime` 两个同级目录。
 
