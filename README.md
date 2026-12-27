@@ -2,9 +2,21 @@
 
 中文长短篇小说创作桌面工作台，基于 [Pi Agent Desktop](https://github.com/Chasen-Liao/pi-agent-desktop) 开发。作者可以在本机管理小说项目，从一个故事想法写到分章正文，再根据审稿意见修订。
 
-## 下载安装
-
 **[下载 Windows 64 位安装包（v0.8.4，约 171 MiB）](https://github.com/221181340/Novel-Agent-Desktop/releases/download/v0.8.4/Novel-Agent-Desktop-Setup-0.8.4.exe)**　·　[发行说明和 SHA-256 校验方法](https://github.com/221181340/Novel-Agent-Desktop/releases/tag/v0.8.4)
+
+## 客户端预览
+
+打开一章，左侧是分卷和章节目录，中间写正文，右侧可以和 AI 写作助手讨论人物动机或章末转折。
+
+[![《雾港来信》第一章的写作工作台，左侧为章节目录，中间为正文编辑器，右侧为 AI 写作助手](docs/screenshots/chapter-editor.png)](docs/screenshots/chapter-editor.png)
+
+| 项目中心 | 夜间模式下的全书大纲 | 短篇续写 |
+| :---: | :---: | :---: |
+| [![在项目卡片上查看各部小说的创作阶段和章节进度](docs/screenshots/project-center.png)](docs/screenshots/project-center.png) | [![在深色界面中编辑故事起点和分卷大纲](docs/screenshots/outline-night.png)](docs/screenshots/outline-night.png) | [![粘贴《风停在第七站》的开篇，准备规划后续剧情](docs/screenshots/short-continuation.png)](docs/screenshots/short-continuation.png) |
+
+点击图片可查看大图。截图中的书名、正文和提问均为演示内容，全新安装时书架为空。
+
+## 安装与首次使用
 
 适用于 Windows 10 和 11 的 x64 电脑。安装包未签名，Windows 可能提示“未知发布者”。请先按发行说明核对文件，确认一致后双击安装，无需另装 Node.js 或 Git。
 
